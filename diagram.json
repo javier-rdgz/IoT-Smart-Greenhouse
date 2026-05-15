@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "author": "Javier",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 38.7,
+      "left": -255,
+      "attrs": { "humidity": "65", "temperature": "26.9" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 195.2,
+      "left": -258.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz1",
+      "top": 60,
+      "left": -171,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -281.6,
+      "left": -128.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_irrigation",
+      "top": 36.4,
+      "left": 201.6,
+      "attrs": { "hornColor": "#000088" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_roof",
+      "top": 132.4,
+      "left": 201.6,
+      "attrs": { "horn": "cross", "hornColor": "#880000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 265.2,
+      "left": 109.8,
+      "attrs": { "color": "yellow", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 265.2,
+      "left": -34.6,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_warnings",
+      "top": -295.2,
+      "left": 221,
+      "rotate": 180,
+      "attrs": { "color": "red", "xray": "" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_plant",
+      "top": -199.2,
+      "left": 221,
+      "rotate": 180,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_states",
+      "top": -151.2,
+      "left": 221,
+      "rotate": 180,
+      "attrs": { "color": "black" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_average",
+      "top": -247.2,
+      "left": 221,
+      "rotate": 180,
+      "attrs": { "color": "orange" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 4.4, "left": -83.3, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_type",
+      "top": -327,
+      "left": -6.6,
+      "rotate": 90,
+      "attrs": { "color": "grey", "xray": "" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_id",
+      "top": -327,
+      "left": 41.4,
+      "rotate": 90,
+      "attrs": { "color": "blue", "xray": "" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:SDA", "esp:13", "green", [ "v9.6", "h172.75" ] ],
+    [ "buzz1:2", "esp:12", "green", [] ],
+    [ "servo_irrigation:PWM", "esp:18", "green", [] ],
+    [ "servo_roof:PWM", "esp:17", "green", [ "v0.2", "h-48", "v-76.8" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-19.2", "v144.2", "h259.2", "v163.2" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-9.6", "v125.1", "h259.2", "v144" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-38.4", "v182.4", "h220.8" ] ],
+    [ "buzz1:1", "esp:GND.1", "black", [ "v9.6", "h6.6" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h19.2", "v-48.4" ] ],
+    [ "led1:A", "esp:26", "green", [ "h-57.6", "v-76.8", "h-86.4", "v-115.2" ] ],
+    [ "servo_roof:GND", "esp:GND.3", "black", [ "h-19.2", "v-96" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sw1:3", "esp:27", "green", [ "v0" ] ],
+    [ "esp:GND.2", "btn_average:2.l", "black", [ "v-96", "h201.6", "v-115.2" ] ],
+    [ "esp:GND.2", "btn_plant:2.l", "black", [ "v-96", "h201.6", "v-115.2" ] ],
+    [ "esp:25", "led2:A", "green", [ "h-28.65", "v134.4", "h76.8", "v67.2" ] ],
+    [ "led1:C", "esp:GND.3", "black", [ "h47.6", "v-220.8" ] ],
+    [ "ldr1:AO", "esp:33", "green", [ "h48", "v-144.7", "h9.6" ] ],
+    [ "sw1:2", "esp:GND.1", "black", [ "v115.2", "h0.1" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v0", "h-47.6", "v-153.6" ] ],
+    [ "btn_states:2.l", "esp:GND.2", "black", [ "h9.6", "v67", "h-201.6" ] ],
+    [ "servo_roof:V+", "esp:5V", "red", [ "h-96", "v28.9", "h-105.6" ] ],
+    [
+      "btn_states:1.l",
+      "esp:16",
+      "green",
+      [ "h19.2", "v57.6", "h-163.2", "v0", "h-9.6", "v192" ]
+    ],
+    [ "esp:4", "btn_plant:1.l", "green", [ "h48", "v-192", "h172.8", "v-57.6", "h0", "v-57.6" ] ],
+    [
+      "esp:2",
+      "btn_average:1.l",
+      "green",
+      [ "h67.2", "v-192", "h163.2", "v-144", "h0", "v-38.4" ]
+    ],
+    [ "btn_warnings:1.l", "esp:15", "green", [ "h48", "v240", "h-163.2", "v192" ] ],
+    [
+      "btn_type:2.l",
+      "esp:GND.2",
+      "black",
+      [ "v-9.6", "h-19.4", "v57.6", "h-134.4", "v38.4", "h-28.8", "v182.4", "h259.2" ]
+    ],
+    [
+      "btn_id:2.l",
+      "esp:GND.2",
+      "black",
+      [ "v-9.6", "h-67.4", "v57.6", "h-134.4", "v38.4", "h-28.8", "v182.4", "h259.2" ]
+    ],
+    [
+      "esp:32",
+      "btn_id:1.l",
+      "green",
+      [
+        "h-28.65",
+        "v-134.4",
+        "h-153.6",
+        "v-220.8",
+        "h28.8",
+        "v-38.4",
+        "h134.4",
+        "v-57.6",
+        "h105.6"
+      ]
+    ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h38.4", "v-38.4", "h38.4", "v-144" ] ],
+    [ "servo_irrigation:V+", "esp:5V", "red", [ "h-96", "v124.9", "h-105.6" ] ],
+    [ "esp:GND.3", "servo_irrigation:GND", "black", [ "h0" ] ],
+    [ "esp:GND.2", "btn_warnings:2.l", "black", [ "v-96", "h201.6", "v-211.2", "h-9.6" ] ],
+    [
+      "lcd1:VCC",
+      "esp:5V",
+      "red",
+      [ "h-28.8", "v163.3", "h259.2", "v172.8", "h0", "v124.8", "h-105.6" ]
+    ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v19.2", "h230.4", "v-144" ] ],
+    [
+      "btn_type:1.l",
+      "esp:14",
+      "green",
+      [ "v-19.2", "h-48", "v57.6", "h-134.4", "v38.4", "h-28.8", "v201.6", "h124.8", "v192" ]
+    ]
+  ],
+  "dependencies": {}
+}

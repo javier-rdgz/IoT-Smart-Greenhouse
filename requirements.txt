@@ -1,0 +1,17 @@
+# Este proyecto no es una aplicación Python.
+# Este archivo documenta las dependencias necesarias para compilar/simular
+# el proyecto Arduino/ESP32 en Wokwi o en un entorno Arduino compatible.
+
+# Librerías externas usadas por el proyecto
+LiquidCrystal I2C
+ESP32Servo
+DHT sensor library for ESPx
+PubSubClient
+ArduinoJson
+
+# Librerías normalmente incluidas con el core ESP32 de Arduino
+Arduino.h
+WiFi.h
+WiFiClientSecure.h
+time.h
+math.h

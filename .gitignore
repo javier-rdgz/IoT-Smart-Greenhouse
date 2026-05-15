@@ -1,0 +1,47 @@
+# Arduino / ESP32 build outputs
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.eep
+*.lst
+*.sym
+*.d
+*.o
+*.a
+
+# PlatformIO, por si el proyecto se migra en el futuro
+.pio/
+.pioenvs/
+.piolibdeps/
+.platformio/
+
+# Arduino IDE / cachés locales
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# VSCode / editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Credenciales y configuración local
+.env
+.env.*
+secrets.h
+credentials.h
+config.local.h
+
+# Logs
+*.log
+logs/
+
+# Archivos comprimidos generados localmente
+*.zip
+*.rar
+*.7z
