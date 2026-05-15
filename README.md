@@ -109,20 +109,20 @@ El proyecto incluye un certificado raíz (`root_CA`) para conexiones MQTT segura
 ### Publicaciones del ESP32
 
 ```text
-javierrdgzrz/GreenHouse/AmbientalCond
-javierrdgzrz/GreenHouse/Plants/<tipo>/<id>
-javierrdgzrz/System/ControlStates
-javierrdgzrz/System/Warnings
-javierrdgzrz/System/Solicitations
+/GreenHouse/AmbientalCond
+/GreenHouse/Plants/<tipo>/<id>
+/System/ControlStates
+/System/Warnings
+/System/Solicitations
 ```
 
 ### Respuestas esperadas del servidor / Node-RED
 
 ```text
-javierrdgzrz/System/Response/Average
-javierrdgzrz/System/Response/IndividualCond
-javierrdgzrz/System/Response/Warnings
-javierrdgzrz/System/Response/ControlStates
+/System/Response/Average
+/System/Response/IndividualCond
+/System/Response/Warnings
+/System/Response/ControlStates
 ```
 
 ## Pines principales
@@ -176,7 +176,6 @@ javierrdgzrz/System/Response/ControlStates
 - Añadir antirrebote físico/lógico para los botones.
 - Separar constantes de configuración en un archivo dedicado.
 - Añadir un diagrama de arquitectura del flujo ESP32 → MQTT → Node-RED.
-- Documentar el flujo de Node-RED si forma parte de la entrega completa del proyecto.
 
 ## Licencia
 
